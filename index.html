@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Arts and Culture team map</title>
+<meta name="robots" content="noindex">
+<meta name="claude:search" content="Interactive actor map, systems map and exhibition timeline for the Ismaili Center Arts and Culture team. Pick a person or a step to see who does what, what is handed on and how long it takes. Change the opening date or any duration and every date moves. Pale blue ground, white rounded cards and bright blue, with copper marking what is missing. It also holds a rough communications timeline and a rough programming timeline. Also known as a stakeholder map, org chart, process map or Gantt chart.">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#eff5fa,#1b1f23);--card:light-dark(#fff,#282e34);--ink:light-dark(#1b2a41,#eef4f8);--mute:light-dark(#55626f,#b3c0cb);--deep:#3f3f3f;--blue:#0084bd;--link:light-dark(#0074a6,#6ccbf2);--pale:light-dark(#d7f4ff,#153c4e);--line:light-dark(#d3dee7,#434d56);--stroke:light-dark(#8596a5,#8b9aa7);--gap:light-dark(#b0480f,#ffa36e);--teal:light-dark(#1b2a41,#d7f4ff);--node:var(--card);--bar:light-dark(#0084bd,#2ba6dc);--sup:light-dark(#8fcfe9,#4b7f97);--sh:0 4px 14px light-dark(#1b2a4117,#0006)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Montserrat,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Montserrat,system-ui,sans-serif;font-weight:700;line-height:1.2;margin:0;text-wrap:balance}
+h2{font-size:26px}h3{font-size:20px}p{margin:0}
+button,select,input{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:3px solid var(--gap);outline-offset:2px}
+.wrap{max-width:1440px;margin:auto;padding-inline:max(3vw,16px)}
+.mute{color:var(--mute)}.gap{color:var(--gap);font-weight:600}[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+#bar{background:var(--card)}#bar .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:4px 32px;min-height:72px}
+#bar strong{font-size:17px}nav{display:flex;flex-wrap:wrap;gap:0 22px}
+#bar nav a{color:var(--ink);text-decoration:none;padding:12px 0 9px;border-bottom:3px solid transparent;font-weight:500;font-size:15px}
+#bar nav a:hover{color:var(--link)}#bar nav a[aria-current=page]{color:var(--link);border-color:var(--blue)}
+#hero{position:relative;background:var(--deep);color:#fff;overflow:hidden}#hero svg{position:absolute;inset:0;width:100%;height:100%}
+#hero .wrap{position:relative;padding-block:clamp(28px,4vw,52px)}h1{font-size:clamp(28px,3.6vw,44px)}#hero p{margin-top:12px;max-width:62ch;font-weight:500}
+footer{background:var(--deep);color:#fff;padding:16px 0;font-size:14px}footer a{color:#fff}
+.tools{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;padding-block:16px}
+.tools label{display:flex;gap:8px;align-items:center;min-height:44px}
+select,input[type=date],input[type=number],.btn{min-height:44px;border:1px solid var(--stroke);border-radius:22px;background:var(--node);padding:0 16px}
+input[type=checkbox]{width:20px;height:20px;accent-color:var(--bar)}
+.btn{font-weight:600;background:var(--pale);border-color:transparent;color:light-dark(#00648f,#d7f4ff)}.btn:hover{border-color:var(--blue)}
+</style>
+<header><div id="bar"><div class="wrap"><strong>Ismaili Center Houston</strong>
+<nav aria-label="Views"><a href="#actors">Actors</a><a href="#system">System</a><a href="#timeline">Timelines</a><a href="#gaps">Gaps</a></nav></div></div>
+<div id="hero"><svg aria-hidden="true"><defs><pattern id="scr" width="36" height="36" patternUnits="userSpaceOnUse"><path d="M0 0h36v36H0zM0 0l36 36M36 0L0 36M18 0v36M0 18h36" fill="none" stroke="#fff" stroke-opacity=".13"/><path d="M18 18L36 18L27 27zM18 18L0 18L9 9z" fill="#0084bd" fill-opacity=".5"/></pattern><linearGradient id="fd"><stop offset=".35" stop-color="#3f3f3f"/><stop offset="1" stop-color="#3f3f3f" stop-opacity="0"/></linearGradient></defs><rect width="100%" height="100%" fill="url(#scr)"/><rect width="100%" height="100%" fill="url(#fd)"/></svg>
+<div class="wrap"><h1>Arts and Culture team map</h1><p id="lede"></p></div></div></header>
+
+<style>
+.two{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:28px;align-items:start;padding-bottom:48px}
+.stage{position:relative}.stage>svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+aside{position:sticky;top:16px;background:var(--card);box-shadow:var(--sh);border-radius:18px;padding:20px;max-height:calc(100vh - 32px);overflow:auto}
+aside h3{margin-bottom:4px}aside h4{margin:16px 0 4px;font-size:15px}aside ul{margin:0;padding-left:18px}aside li{margin:3px 0}
+.lk{color:var(--link);border:0;background:none;padding:0;font-weight:600;text-decoration:underline;text-underline-offset:3px;text-align:left}
+.chips{display:flex;flex-wrap:wrap;gap:6px}.chips button{min-width:44px;min-height:44px;border:1px solid var(--stroke);border-radius:22px;background:var(--node);font-weight:600}
+.load{display:grid;grid-template-columns:92px minmax(0,1fr) 20px;gap:8px;align-items:center;width:100%;border:0;background:none;padding:5px 0;text-align:left;font-size:15px}
+.load i{display:block;height:14px;background:var(--bar);border-radius:3px}
+.tier{position:relative;margin-bottom:46px}.tier>p{font-size:14px;color:var(--mute);margin-bottom:8px;background:var(--bg);display:inline-block;padding-right:8px;position:relative}
+.tier>div{display:flex;flex-wrap:wrap;gap:14px;justify-content:center}
+.act{position:relative;flex:1 1 140px;max-width:236px;text-align:left;border:1.5px solid var(--line);box-shadow:var(--sh);border-radius:14px;background:var(--node);padding:12px 14px;line-height:1.3;transition:opacity .15s}
+.act b{display:block;font-size:17px}.act span{font-size:14px;color:var(--mute)}
+.act.gov{background:var(--deep);border-color:var(--deep);color:#fff}.act.gov span{color:#fff}.act.lead{background:var(--blue);border-color:var(--blue);color:#fff}.act.lead span{color:#fff;font-weight:600}
+.act.lead{max-width:300px;flex-grow:2;outline:4px solid var(--pale)}.act.adv{border:1.5px dashed var(--stroke)}.act.par{background:var(--pale);border-color:transparent;box-shadow:none}
+.act.art{background:var(--teal);border-color:var(--teal);color:var(--bg)}.act.art span{color:inherit}
+.act.new{border:2px dashed var(--gap)}.act.new span{color:var(--gap);font-weight:600}.act.team{max-width:460px;flex-basis:260px}
+.dim{opacity:.28}.on{box-shadow:0 0 0 4px light-dark(#1b2a41,#fff)}
+@media(max-width:1000px){.two{grid-template-columns:minmax(0,1fr)}aside{position:static;max-height:none;padding:16px}aside.pin{position:sticky;top:auto;bottom:8px;max-height:36vh;border:1px solid var(--stroke);z-index:3}}
+@media(max-width:560px){#bar nav{gap:0 18px}.act{flex-basis:130px;padding:9px 10px}.tier>div{gap:10px}}
+</style>
+<style>#sub{display:flex;flex-wrap:wrap;gap:10px;padding-top:22px}#sub a{display:flex;align-items:center;min-height:44px;padding:0 20px;border-radius:22px;background:var(--pale);color:light-dark(#00648f,#d7f4ff);font-weight:600;text-decoration:none}#sub a:hover{outline:1px solid var(--blue)}#sub a[aria-current=page]{background:light-dark(#0076a8,#0084bd);color:#fff}</style>
+<main class="wrap">
+<nav id="sub" aria-label="Timelines"><a href="#timeline">Exhibition</a><a href="#comms">Communications</a><a href="#programming">Programming</a></nav>
+<div class="tools" id="pick"><label for="who">Follow <select id="who"></select></label>
+<label id="allbox" for="all"><input type="checkbox" id="all"> Show every working link</label><button class="btn" id="clear" type="button">Clear</button></div>
+<div class="two" id="maps"><div>
+<section id="v-actors"><div class="stage" id="as"><svg id="ae" aria-hidden="true"></svg><div id="tiers"></div></div>
+<p class="mute">Solid lines are reporting lines. Dashed lines are advice or a planned role. The copper outline marks a component to build out. Blue lines are working links.</p></section>
+<style>
+.st{position:absolute;text-align:left;border:1.5px solid var(--line);box-shadow:var(--sh);border-radius:14px;background:var(--node);padding:9px 11px;line-height:1.25;font-size:14px;overflow:hidden;transition:opacity .15s}
+.st b{display:block;font-size:15px}.st span{color:var(--mute);font-size:13px;display:block;margin-top:3px}
+.st.big{background:var(--blue);border-color:var(--blue);color:#fff}.st.big span{color:#fff;font-weight:600}
+.st.side{background:var(--pale)}.st.big .gap{color:#fff;text-decoration:underline}.st.miss{border:2px dashed var(--gap)}.st .gap{color:var(--gap);font-size:13px}
+.tm{position:absolute;font-size:13px;font-weight:700;white-space:nowrap;background:var(--bg);padding:0 3px;line-height:1.2}
+</style>
+<section id="v-system"><div class="stage" id="ss"><svg id="se" aria-hidden="true"></svg><div id="nodes"></div></div>
+<p class="mute" style="margin-top:14px">Times on arrows run from the start of one step to the start of the next. ↺ marks a step that goes back and forth until agreed.</p></section>
+</div><aside id="panel" aria-live="polite"></aside></div>
+
+<style>
+.row{display:grid;grid-template-columns:minmax(0,270px) minmax(0,1fr) 190px;gap:16px;align-items:center;padding:9px 0;border-top:1px solid var(--line)}
+.row b{display:block;line-height:1.3}.row small{font-size:14px;color:var(--mute)}
+.trk{position:relative;height:32px}.trk i{position:absolute;top:4px;height:24px;border-radius:4px;background:var(--bar);min-width:5px}
+.trk.sup i{background:var(--sup)}.trk.open i{background:var(--gap);width:5px!important}
+.trk u{position:absolute;top:-9px;bottom:-9px;width:1px;background:var(--line)}.trk u.o{background:var(--gap);width:2px}
+.dur{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--mute)}.dur input{width:70px;color:var(--ink);font-size:16px}
+.ax{border:0;padding:0}.ax .trk span{position:absolute;bottom:4px;font-size:13px;color:var(--mute);white-space:nowrap}
+.dark,.gan{background:var(--card);box-shadow:var(--sh);padding:clamp(16px,2.4vw,28px);border-radius:18px;margin-bottom:28px}.row small i{font-style:normal;display:block;color:var(--link);font-weight:600}.dark p{max-width:70ch}
+.sc{display:grid;grid-template-columns:minmax(0,230px) minmax(0,1fr);gap:6px 16px;align-items:center;margin-top:16px}
+.sc i{display:flex;align-items:center;height:36px;background:var(--gap);color:light-dark(#fff,#1b1f23);border-radius:4px;padding:0 10px;font-style:normal;font-weight:700;white-space:nowrap}.sc i.ok{background:light-dark(#0076a8,#2ba6dc)}
+.gan h3{margin-bottom:4px}.row small i.gap{color:var(--gap)}.dur span[id]{max-width:110px}.trk.pro i{background:var(--teal)}.trk.new i{background:none;border:2px dashed var(--gap)}
+@media(max-width:860px){.row{grid-template-columns:minmax(0,1fr) auto;gap:6px 12px}.row .trk{grid-column:1/-1;grid-row:2}.ax>:first-child,.ax>:last-child{display:none}.ax .trk{grid-row:1}.dur small{display:none}.sc{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="v-timeline"><div class="tools"><label for="open">Opening night <input type="date" id="open"></label><button class="btn" id="reset" type="button">Reset estimates</button><button class="btn" id="copy" type="button">Copy schedule</button><span id="msg" class="mute" role="status"></span></div>
+<p class="mute" style="max-width:75ch;margin-bottom:14px">Durations are planning estimates for one temporary exhibition, not team records. The opening date is a placeholder. Change either and every date moves. Changes are kept in this browser only.</p>
+<div id="gantt" class="gan"></div>
+<div class="dark"><h2 id="dh"></h2><p id="dp" style="margin-top:8px"></p><div class="sc" id="sc"></div></div>
+<div class="dark"><h2>What the Center's own dates show</h2><p style="margin-top:8px">Public runs listed on the <a href="https://ismailicenter.org/exhibitions/" style="color:var(--link)">exhibitions page</a>, checked December 21, 2026. These set the default run, installation and takedown times above.</p>
+<div class="sc"><span>Deep Listening</span><div><i class="ok" style="width:100%">38 weeks</i></div><span>Article</span><div><i class="ok" style="width:55%">21 weeks</i></div><span>Aga Khan Museum Cultural Season</span><div><i class="ok" style="width:24%;min-width:100px">9 weeks</i></div></div>
+<p style="margin-top:16px">Deep Listening closed July 31 and Article opened August 15, a 15-day turnaround. <b class="gap" id="nx"></b></p></div></section>
+
+<section id="v-comms"><div class="tools"><label for="copen">Opening night <input type="date" id="copen"></label><button class="btn" id="creset" type="button">Reset these estimates</button></div>
+<h2 id="ch"></h2><p class="mute" style="max-width:75ch;margin:8px 0 16px"><b class="gap">Rough sketch, to build out.</b> Tasks, owners and durations are first estimates for the team to correct. This follows the opening date and run length in the <a href="#timeline" style="color:var(--link)">exhibition timeline</a>, so both move together. The first copper line is opening night, the second is closing day.</p>
+<div id="cg"></div></section>
+
+<style>
+#gl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:20px;margin:16px 0 40px}
+#gl>div{background:var(--card);box-shadow:var(--sh);border-radius:18px;padding:20px 22px}#gl h3{color:var(--link)}#gl p{margin-top:6px}
+#uc{margin:12px 0 48px;padding-left:20px;max-width:75ch}#uc li{margin:7px 0}
+</style>
+<section id="v-gaps" style="padding-top:28px"><h2>Nine pieces to build out, two with a rough draft</h2><div id="gl"></div>
+<h2>Roles to confirm</h2><ul id="uc"></ul></section>
+</main><footer><div class="wrap">Working draft for the Arts and Culture team. Styled after <a href="https://ismailicenter.org/">ismailicenter.org</a>.</div></footer>
+
+<script>{
+const $=i=>document.getElementById(i);
+const A={
+nazir:{n:'Nazir',r:"Imam's office",g:'gov'},alkarim:{n:'Al-Karim',r:'President, Ismaili National Council',g:'gov'},rozina:{n:'Rozina',r:'Director, Ismaili Center',g:'gov',d:['Signs off exhibition design']},
+rifaa:{n:'Rifaa',r:'Outdoor sculpture lead, strategic advisor',g:'adv',d:['Leads the outdoor sculpture work','Advises on strategy'],q:'Not yet placed on the exhibition steps.'},
+ruhee:{n:'Ruhee Maknojia',r:'Arts and Culture lead',g:'lead',d:['Vision','Relationships and connections','Oversees logistics','Connects with the artist']},
+zhayat:{n:'Zahra Hayat',r:'Strategic advisor',g:'adv',d:['Advises on strategy'],q:'Not yet placed on the exhibition steps.'},
+sara:{n:'Sara Amiraly',r:'Programming lead',g:'core',d:['Programming','Events','Programming and education strategy','Bridge between this team and Ismaili Center programming']},
+arezo:{n:'Arezo Hakemy and Zahra Virani',r:'Communications and marketing',g:'core',d:['All communications and marketing','Writing about the exhibition, including artist text','Comms timeline','Cataloguing and archiving']},
+arted:{n:'Arts education',r:'Team component to build out',g:'new',q:'To build out. No lead for now.',d:['Programs for schools, families and learners','An arts education timeline tied to each exhibition','Learning materials and docent support']},
+fahim:{n:'Fahim',r:'Operations and design lead',g:'core',d:['Operations','Exhibition design']},
+pm:{n:'Rabia and Saimila',r:'Project managers',g:'core',d:['Logistics','Vendor management','Contract and artist needs']},
+artist:{n:'Artist',r:'Outside the team',g:'art'},
+fteam:{n:"Fahim's team",r:'Rahil, Kamran, Jaazib, Rozmin, Ramsha, Wajiha. Advisor: Abdul',g:'team',d:['Receives, installs, maintains and takes down work']},
+lmp:{n:'LMP',r:'Legal matters portfolio',g:'par',d:['Contract']},pmp:{n:'PMP',r:'Installation, walls',g:'par',d:['Installation','Paints the wall after takedown']},
+facilities:{n:'Facilities',r:'Design sign-off',g:'par'},security:{n:'Security',r:'Design sign-off',g:'par'},
+nn:{n:'Noshin and Najma',r:'Ismaili Center programming',g:'par',d:['Approve and run programs, including arts programming and PDT','Work with the team through Sara']},
+iccomms:{n:'Center comms',r:'Ruhee, Farah, Omar',g:'par',d:['Shares marketing and comms with the team']},transport:{n:'Transport',r:'Role to define',g:'par',q:'Listed as an actor with no step. Shipping and artist pick-up are the likely places.'}};
+const T=[['Governance',['nazir','alkarim','rozina']],['Lead and advisors',['rifaa','ruhee','zhayat']],['Core team',['sara','arezo','fahim','pm','arted']],['Delivery',['artist','fteam']],['Ismaili Center partners',['lmp','pmp','facilities','security','nn','iccomms','transport']]];
+const RE=[['ruhee','nazir'],['ruhee','alkarim'],['ruhee','rozina'],['sara','ruhee'],['arezo','ruhee'],['fahim','ruhee'],['pm','ruhee'],['fteam','fahim'],['rifaa','ruhee',1],['zhayat','ruhee',1],['arted','ruhee',2]];
+const W=[['ruhee','artist','First contact and relationship'],['ruhee','lmp','Contract'],['ruhee','sara','Programming ideas'],['sara','nn','Bridge to Ismaili Center programming, for approval and delivery'],['pm','artist','Contract, travel, condition reports'],['pm','lmp','Receives the finished contract'],['pm','arezo','Passes on artist and exhibition info'],['pm','fahim','Passes on work specs, takes over shipping'],['arezo','iccomms','Marketing and comms'],['fahim','artist','Exhibition design'],['fahim','pmp','Installation and takedown'],['fahim','rozina','Design sign-off'],['fahim','facilities','Design sign-off'],['fahim','security','Design sign-off']];
+/* d: default weeks, lo/hi: range, y: basis */
+const S={
+1:{n:'Team reachout',o:'Ruhee',lp:'artist',d:3,lo:2,hi:4,y:'Intro email, a call, and time for the artist to decide.',w:[['ruhee','Sends the intro email'],['artist','Agrees to take part']]},
+2:{n:'Contract',o:'Ruhee, LMP, PMs',lp:'artist',d:4,lo:3,hi:6,y:'Legal drafting plus one or two rounds with the artist.',w:[['ruhee','Shapes the terms with the team'],['lmp','Prepares the contract, passes it to the PMs'],['pm','Send it to the artist and track it'],['artist','Reviews and signs']],m:['Documentation of the space','Timeline and expectations']},
+P:{n:'Programming ideas',o:'Ruhee, Sara',lp:'approval',d:6,lo:4,hi:8,y:'Runs alongside the contract. Includes approval rounds.',w:[['ruhee','Develops ideas with Sara'],['sara','Develops ideas with Ruhee'],['nn','Approve and execute, working through Sara']],m:['Programming ideas format']},
+3:{n:'Artist and exhibition info',o:'Arezo, Zahra V., PMs',d:3,lo:2,hi:4,y:'Bio, statement, images and artwork text. Runs alongside step 4.',w:[['pm','Connect the artist to comms'],['arezo','Gather artist text and exhibition info'],['iccomms','Works with Arezo and Zahra'],['artist','Supplies material']]},
+4:{n:'Spatial needs and work specs',o:'Fahim, PMs',d:2,lo:1,hi:3,y:'Dimensions, weight, power, mounting and light.',w:[['pm','Connect the artist to operations'],['fahim','Confirms the work specs'],['fteam','Supports Fahim']]},
+5:{n:'Exhibition design',o:'Fahim, sign-off by Rozina',lp:'artist',d:6,lo:4,hi:8,y:'Two or three design rounds, then three separate sign-offs.',w:[['fahim','Designs with the artist'],['fteam','Supports Fahim'],['artist','Reviews the design'],['ruhee','Guards the vision'],['rozina','Signs off'],['facilities','Signs off'],['security','Signs off']]},
+6:{n:'Shipping and logistics',o:'PMs, from Fahim',d:4,lo:2,hi:8,y:'Four weeks suits domestic freight. Plan closer to eight for international work and customs.',w:[['fahim','Hands the plan to the PMs'],['pm','Book and track shipping'],['artist','Supplies a condition report']],m:['Shipping vendor list']},
+7:{n:'Team receives work',o:"PMs lead, Fahim's team",d:1,lo:1,hi:1,y:'Unpack, document condition, move to storage.',w:[['pm','Lead the delivery'],['fahim','Oversees receiving'],['fteam','Document condition, move work to storage']]},
+8:{n:'Installation',o:'PMP, Fahim, artist',d:1,lo:1,hi:2,y:'Hanging, lighting and signage. The artist arrives here. The Center turned the gallery around in 15 days in August 2026.',w:[['pmp','Installs'],['fahim','Leads the install'],['fteam','Install'],['artist','Comes in for the install'],['pm','Handle hotel, flights, food and pick-up']],m:['Artist liaison']},
+9:{n:'Opening night',o:'Sara, Ruhee',lp:'marketing',d:0,lo:0,hi:0,y:'One evening. Related programming is announced here.',w:[['sara','Leads the event and programming'],['ruhee','Hosts and connects'],['arezo','Marketing and comms'],['iccomms','Marketing and comms for the Center'],['nn','Run related programming with Sara'],['pm','Artist needs and vendors'],['fahim','Operations'],['fteam','Operations']],dr:['Programming timeline','Comms timeline']},
+10:{n:'Exhibition docents',o:'No owner yet',d:4,lo:3,hi:6,y:'Recruit and train before opening, so guides are ready on day one.',w:[],m:['Docents']},
+11:{n:'Maintenance of exhibition',o:"Fahim's team",d:21,lo:9,hi:38,y:'The public run, set to match Article (21 weeks). Past shows ran 9 to 38 weeks. Signage and a weekly check-in. Programming and comms continue.',w:[['fahim','Leads the weekly check-in'],['fteam','Signage and upkeep']]},
+12:{n:'Exhibition takedown',o:'Fahim, PMP, PMs',d:1,lo:1,hi:3,y:'One week to clear the gallery. Cataloguing and return shipping can trail. Catalogue, paint the wall, pack and ship, inventory and condition report.',w:[['fahim','Leads the takedown'],['fteam','Take down and pack'],['arezo','Catalogue the work'],['pmp','Paints the wall'],['pm','Pack, ship, inventory, condition report']]},
+K:{n:'Marketing and comms campaign',o:'Arezo, Zahra V., Center comms',d:8,lo:6,hi:10,y:'Lead time before opening. Continues through the run and takedown.',w:[]}};
+const G=[['Documentation of the space','Photos, floor plan and wall sizes to send with the contract.','Fahim',2],['Timeline and expectations','A one-page version of this timeline for artists.','Rabia and Saimila',2],['Programming ideas format','A menu of talks, workshops and tours to offer each artist.','Ruhee and Sara',  'P',1],['Shipping vendor list','Vetted art handlers, domestic and international, with rates.','Rabia and Saimila',6],['Artist liaison','One named person to host the artist, including the Center tour.','To be named by the PMs',8],['Programming timeline','Dates for every event tied to the show.','Sara',9,0,8],['Comms timeline','Announcement, press, social and signage dates.','Arezo Hakemy and Zahra Virani','K',1],['Arts education','A new team component: programs, a timeline and materials for schools, families and learners.','',10,1],['Exhibition docents','Recruiting, training and a rota.','Sara, or Arezo and Zahra Virani',10]];
+const U=['Rifaa and Zahra Hayat: which steps strategic advisors should weigh in on.','Transport: no step yet.','Archiving: where exhibition files live and who keeps them.','Al-Karim and Nazir: whether they approve anything, or are kept informed.'];
+
+/* Comms and programming tasks. s: start and e: end, in weeks from opening ('o') or closing ('c'); l: linked to an exhibition step */
+const AZ='Arezo, Zahra V.';
+const C=[['Communications','',[
+['c1','Gather artist and exhibition info',AZ+', PMs','Bio, statement, images, artwork list, image rights.',{l:3}],
+['c2','Write about the exhibition',AZ+', Ruhee','Exhibition overview, wall text, labels and web copy.',{a:'o',e:-6,d:5}],
+['c3','Review and approve text','Ruhee, artist, Center comms','Fact check, artist approval and Center style.',{a:'o',e:-4,d:2}],
+['c4','Campaign plan and visual assets',AZ+', Center comms','Key image, channels, press list and content calendar.',{a:'o',e:-5,d:3}],
+['c5','Signage and label production',AZ+", Fahim's team",'Design, proof, print and deliver before installation ends.',{a:'o',e:-1,d:3}],
+['c6','Announcement, press and invitations',AZ+', Center comms','Website, social, newsletter, press and opening night invites.',{a:'o',e:0,d:5}],
+['c7','Photograph the installation and opening',AZ,'Installation views, artist portrait and event photos.',{a:'o',s:-1,d:2}],
+['c8','Longer writing','Ruhee, '+AZ,'Essay, artist interview or short publication.',{a:'o',s:1,d:8}],
+['c9','Content during the run',AZ+', Center comms','Artwork features, program promotion and visitor stories.',{a:'o',s:1,run:0}],
+['c10','Start catalogue records',"PMs, Fahim's team",'Title, date, medium, size and condition photos on arrival.',{l:7}],
+['c11','Complete the catalogue',AZ+', PMs','Final records, installation images, credits and condition at takedown.',{a:'c',s:-1,d:3}],
+['c12','Archive the exhibition',AZ+', keeper to confirm','File texts, images, press, contracts and rights in one place.',{a:'c',s:1,d:4}]]],
+['Programming','pro',[
+['p1','Programming ideas and approval','Ruhee, Sara, Noshin and Najma','Ideas with the artist, then approval through Sara.',{l:'P'}],
+['p2','Set the program calendar','Sara, Noshin and Najma','Dates, rooms, budget and audience for each event.',{a:'o',e:-9,d:3}],
+['p3','Book speakers and facilitators','Sara, PMs','Invitations, fees, travel and access needs.',{a:'o',e:-5,d:4}],
+['p4','Plan opening night','Sara, Ruhee, PMs','Run of show, guest list, remarks, food and security.',{a:'o',e:0,d:6}],
+['p5','Open registration and promote programs','Sara, '+AZ,'Event pages go live with the announcement.',{a:'o',e:0,d:4}],
+['p6','Recruit and train docents','No owner yet','Tour script, training and rota.',{l:10,n:1}],
+['p7','Artist talk or workshop','Sara, artist','Held while the artist is still in Houston.',{a:'o',s:0,d:1}],
+['p8','Public programs','Sara, Noshin and Najma','Talks, tours and workshops, about one a month.',{a:'o',s:2,run:-2}],
+['p9','Arts education visits','No lead for now','School and family sessions. Team component to build out.',{a:'o',s:4,run:-2,n:1}],
+['p10','Closing program','Sara, Ruhee','Final tour, conversation or community event.',{a:'c',e:0,d:1}],
+['p11','Review attendance and feedback','Sara, Noshin and Najma','What worked, numbers, and notes for the next exhibition.',{a:'c',s:0,d:2}]]]];
+const CT=C.flatMap(x=>x[2]),x={},xdef=()=>CT.forEach(c=>{if(c[4].d)x[c[0]]=c[4].d});xdef();
+let sel=null,view='actors',d={},open='2027-06-11';const KEY='ac-map-1';
+const def=()=>{for(const k in S)d[k]=S[k].d;open='2027-06-11'};def();
+try{const s=JSON.parse(localStorage.getItem(KEY));if(s){const old={8:2,11:12,12:3};for(const k in S)if(s.d?.[k]>=0&&!(!s.v&&s.d[k]===old[k]))d[k]=+s.d[k];if(s.x)for(const k in x)if(s.x[k]>=0)x[k]=+s.x[k];if(s.open)open=s.open}}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify({v:3,d,open,x}))}catch(e){}};
+const wk=n=>n===0?'same day':n+(n===1?' wk':' wks'), weeks=n=>n+(n===1?' week':' weeks');
+const starts=()=>{const s={1:0};s[2]=d[1];s.P=s[2];s[4]=s[3]=s[2]+d[2];s[5]=s[4]+d[4];s[6]=s[5]+d[5];s[7]=s[6]+d[6];s[8]=s[7]+d[7];s[9]=s[8]+d[8];s[10]=s[9]-d[10];s.K=s[9]-d.K;s[11]=s[9];s[12]=s[11]+d[11];s.end=s[12]+d[12];return s};
+const plus=(o,w)=>{const [y,m,z]=o.split('-').map(Number);return new Date(y,m-1,z+Math.round(w*7))},day=w=>plus(open,w-starts()[9]);
+const fmt=x=>x.toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'});
+const NUM=[1,2,3,4,5,6,7,8,9,10,11,12],stepsOf=a=>NUM.filter(k=>S[k].w.some(x=>x[0]===a)),inS=(k,a)=>S[k].w.some(x=>x[0]===a);
+const label=k=>k==='P'?S[k].n:k+'. '+S[k].n;
+const abtn=a=>`<button class="lk" data-a="${a}">${A[a].n}</button>`;
+
+$('who').innerHTML='<option value="">Everyone</option>'+Object.keys(A).map(a=>`<option value="${a}">${A[a].n}</option>`).join('');
+$('tiers').innerHTML=T.map(([t,l])=>`<div class="tier"><p>${t}</p><div>${l.map(a=>`<button class="act ${A[a].g}" id="a-${a}" data-a="${a}"><b>${A[a].n}</b><span>${A[a].r}</span></button>`).join('')}</div></div>`).join('');
+const nodeKeys=[1,2,'P',3,4,5,6,7,8,9,10,11,12];
+$('nodes').innerHTML=nodeKeys.map(k=>{const s=S[k];return `<button class="st ${k===9?'big':''} ${k==='P'||k===3?'side':''} ${k===10?'miss':''}" id="s-${k}" data-s="${k}"><b>${label(k)}</b><span>${s.o}</span>${s.lp?`<span>↺ ${s.lp}</span>`:''}${s.m?`<span class="gap">${s.m.length} missing</span>`:''}${s.dr?`<span>${s.dr.length} in draft</span>`:''}</button>`}).join('')+'<div id="tms"></div>';
+$('uc').innerHTML=U.map(x=>`<li>${x}</li>`).join('');
+
+const drawA=()=>{const st=$('as'),b=st.getBoundingClientRect();if(!b.width)return;
+ const box=a=>{const r=$('a-'+a).getBoundingClientRect();return{x:r.left-b.left+r.width/2,t:r.top-b.top,b:r.bottom-b.top,l:r.left-b.left,r:r.right-b.left,m:r.top-b.top+r.height/2}};
+ const cur=sel?.t==='a'?sel.id:null;
+ const path=(p,q,ex)=>{const a=box(p),c=box(q);if(Math.abs(a.m-c.m)<30){const L=a.x<c.x?a:c,R=a.x<c.x?c:a;if(R.l-L.r<40)return `<path d="M${L.r} ${L.m}H${R.l}" ${ex}/>`;const y=Math.min(L.t,R.t)-22;return `<path d="M${L.x} ${L.t}C${L.x} ${y} ${R.x} ${y} ${R.x} ${R.t}" ${ex}/>`}
+  const lo=a.m>c.m?a:c,hi=a.m>c.m?c:a,h=Math.max(20,(lo.t-hi.b)/2);return `<path d="M${lo.x} ${lo.t}C${lo.x} ${lo.t-h} ${hi.x} ${hi.b+h} ${hi.x} ${hi.b}" ${ex}/>`};
+ let o=RE.map(([p,q,ad])=>path(p,q,`fill="none" stroke="var(--stroke)" stroke-width="2" ${ad?'stroke-dasharray="5 5"':''} opacity="${cur&&p!==cur&&q!==cur?.25:1}"`)).join('');
+ o+=W.filter(([p,q])=>$('all').checked&&!cur||p===cur||q===cur).map(([p,q])=>path(p,q,`fill="none" stroke="var(--bar)" stroke-width="${cur?3:1.5}" opacity="${cur?1:.6}"`)).join('');
+ $('ae').innerHTML=o};
+
+const drawS=()=>{const st=$('ss'),w=st.clientWidth;if(!w)return;const wide=w>=760,H=136,px=wide?28:26,cols=wide?5:2,gap=wide?64:(w<480?34:70),top=wide?44:8,ph=wide?202:182;
+ const bw=(w-px-(wide?4:30)-gap*(cols-1))/cols;
+ const pos=wide?{1:[0,0],2:[1,0],4:[2,0],5:[3,0],6:[4,0],P:[1,1],3:[2,1],10:[3,1],12:[0,2],11:[1,2],9:[2,2],8:[3,2],7:[4,2]}:{1:[0,0],2:[0,1],P:[1,1],4:[0,2],3:[1,2],5:[0,3],6:[0,4],7:[0,5],8:[0,6],10:[1,6],9:[0,7],11:[0,8],12:[0,9]};
+ st.style.height=top+ph*(wide?2:9)+H+(wide?6:28)+'px';const B={};
+ for(const k of nodeKeys){const [c,r]=pos[k],l=px+c*(bw+gap),t=top+r*ph,e=$('s-'+k);e.style.cssText=`left:${l}px;top:${t}px;width:${bw}px;height:${H}px`;B[k]={l,t,r:l+bw,b:t+H,x:l+bw/2,y:t+H/2}}
+ const s=starts();let o='<defs><marker id="ar" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0L8 4L0 8z" fill="var(--stroke)"/></marker></defs>',tm='';
+ const cur=sel?.t==='s'?String(sel.id):null;
+ const e=(p,q,D,x,y,t,al)=>{const hot=cur&&(String(p)===cur||String(q)===cur);o+=`<path d="${D}" fill="none" stroke="var(--stroke)" stroke-width="${hot?3.5:2}" ${p===12?'stroke-dasharray="6 5"':''} stroke-linejoin="round" marker-end="url(#ar)"/>`;if(t)tm+=`<span class="tm" style="left:${x}px;top:${y}px;transform:translate(${al})">${t}</span>`};
+ const flow=(p,q,t)=>{const a=B[p],b=B[q];if(Math.abs(a.y-b.y)<2){const R=b.x>a.x,x1=R?a.r:a.l,x2=R?b.l:b.r;e(p,q,`M${x1} ${a.y}H${x2}`,(x1+x2)/2,a.y-5,t,'-50%,-100%')}else e(p,q,`M${a.x} ${a.b}V${b.t}`,a.x+7,(a.b+b.t)/2,t,'0,-50%')};
+ [[1,2],[2,4],[4,5],[5,6],[6,7],[7,8],[8,9],[9,11],[11,12]].forEach(([p,q])=>flow(p,q,wk(s[q]-s[p])));
+ flow(2,'P',wide?'same time':'');
+ {const a=B[2],b=B[3],m=wide?a.r+16:a.r+gap/2-6,y=a.y+(wide?20:0);e(2,3,`M${a.r} ${y}H${m}V${b.y}H${b.l}`,0,0,'')}
+ const n=B[9],toO=k=>wk(s[9]-s[k]);
+ if(wide){const g=(B.P.b+n.t)/2;e('P',9,`M${B.P.x} ${B.P.b}V${g}H${n.x-26}V${n.t}`,B.P.x+12,g-4,toO('P'),'0,-100%');{const b=B[3];e(3,9,`M${b.x} ${b.b}V${n.t}`,b.x+7,b.b+3,toO(3),'0,0')}e(10,9,`M${B[10].x} ${B[10].b}V${g}H${n.x+26}V${n.t}`,B[10].x-12,g-4,toO(10),'-100%,-100%');
+  e(12,5,`M${B[12].l} ${B[12].y}H8V14H${B[5].x}V${B[5].t}`,w*.3,14,'takedown kicks off the next show','0,-50%')}
+ else{e('P',9,`M${B.P.r} ${B.P.y}H${w-6}V${n.y-20}H${n.r}`,n.r+16,n.y-24,'programming '+toO('P'),'0,-100%');e(3,9,`M${B[3].r} ${B[3].y}H${w-16}V${n.y}H${n.r}`,n.r+16,n.y+8,'comms '+toO(3),'0,0');e(10,9,`M${B[10].x} ${B[10].b}V${n.y-20}H${n.r}`,B[10].x-6,B[10].b+14,toO(10),'-100%,-50%');
+  e(12,5,`M${B[12].l} ${B[12].y}H8V${B[5].y}H${B[5].l}`,B[12].l,B[12].b+5,'takedown kicks off the next show','0,0')}
+ $('se').innerHTML=o;$('tms').innerHTML=tm};
+
+const panel=()=>{let h='';const s=starts();
+ if(!sel){const L=Object.keys(A).filter(a=>!['fteam','artist'].includes(a)).map(a=>[a,stepsOf(a).length]).filter(x=>x[1]).sort((x,y)=>y[1]-x[1]).slice(0,7),mx=L[0][1];
+  h=`<h3>Fahim and the PMs carry the process</h3><p>Each is on ${mx} of the 12 steps. Every handoff between legal, comms, operations and shipping runs through them.</p><h4>Steps per person or team</h4>${L.map(([a,n])=>`<button class="load" data-a="${a}"><span>${a==='arezo'?'Arezo, Zahra V.':A[a].n.split(' ')[0]==='Rabia'?'PMs':A[a].n.split(' ')[0]==='Center'?A[a].n:A[a].n.split(' ')[0]}</span><i style="width:${n/mx*100}%"></i><b>${n}</b></button>`).join('')}<p class="mute" style="margin-top:12px">Select any person or step for detail.</p>`}
+ else if(sel.t==='a'){const a=A[sel.id],up=RE.filter(x=>x[0]===sel.id),dn=RE.filter(x=>x[1]===sel.id&&!x[2]),wl=W.filter(x=>x[0]===sel.id||x[1]===sel.id),ks=nodeKeys.filter(k=>inS(k,sel.id));
+  h=`<h3>${a.n}</h3><p class="mute">${a.r}</p>${a.q?`<p class="gap" style="margin-top:8px">${a.q}</p>`:''}${a.d?`<h4>${a.g==='new'?'Could cover':'Responsible for'}</h4><ul>${a.d.map(x=>`<li>${x}</li>`).join('')}</ul>`:''}${up.length?`<h4>${up[0][2]===2?'Would report to':up[0][2]?'Advises':'Reports to'}</h4><p>${up.map(x=>abtn(x[1])).join(', ')}</p>`:''}${dn.length?`<h4>Leads</h4><p>${dn.map(x=>abtn(x[0])).join(', ')}</p>`:''}${ks.length?`<h4>On these steps</h4><ul>${ks.map(k=>`<li><button class="lk" data-s="${k}">${label(k)}</button><br>${S[k].w.find(x=>x[0]===sel.id)[1]}</li>`).join('')}</ul>`:''}${wl.length?`<h4>Works with</h4><ul>${wl.map(x=>`<li>${abtn(x[0]===sel.id?x[1]:x[0])}: ${x[2].toLowerCase()}</li>`).join('')}</ul>`:''}`}
+ else{const k=sel.id,x=S[k];h=`<h3>${label(k)}</h3><p><b>${k==9?'One evening':'About '+weeks(d[k])}</b>${x.lo!==x.hi?`, range ${x.lo} to ${x.hi}`:''}</p><p class="mute">${fmt(day(s[k]))}${k==9?'':' to '+fmt(day(s[k]+d[k]))}</p><p style="margin-top:8px">${x.y}</p>${x.w.length?`<h4>Who does what</h4><ul>${x.w.map(q=>`<li>${abtn(q[0])}: ${q[1][0].toLowerCase()+q[1].slice(1)}</li>`).join('')}</ul>`:'<p class="gap" style="margin-top:8px">No owner yet.</p>'}${x.dr?`<h4>In draft</h4><ul>${x.dr.map(q=>`<li><a href="#${q[0]==='P'?'programming':'comms'}" style="color:var(--link)">${q}</a></li>`).join('')}</ul>`:''}${x.m?`<h4 class="gap">Missing</h4><ul>${x.m.map(q=>`<li>${q}</li>`).join('')}</ul>`:''}`}
+ $('panel').innerHTML=h;$('panel').classList.toggle('pin',!!sel);$('panel').scrollTop=0};
+
+const rows=['1','2','P','3','4','5','6','7','K','10','8','9','11','12'];
+$('gantt').innerHTML='<div class="row ax"><span></span><div class="trk" id="axis"></div><span></span></div>'+rows.map(k=>{const x=S[k];return `<div class="row" id="r-${k}"><div><b>${k==='K'?x.n:label(k)}</b><small id="d-${k}"></small></div><div class="trk ${'P3K10'.includes(k)&&k!=='1'?'sup':''} ${k==='9'?'open':''}" id="b-${k}"></div><div class="dur">${k==='9'?'One evening':`<input type="number" id="w-${k}" min="0" max="52" step="1" aria-label="Weeks for ${x.n}"> <span>wks <small>${x.lo===x.hi?'':`(${x.lo} to ${x.hi})`}</small></span>`}</div></div>`}).join('');
+const time=()=>{comms();const s=starts(),t0=Math.min(0,s.K,s[10]),tot=s.end-t0||1,pc=w=>(w-t0)/tot*100;
+ const a=day(t0),ms=[];let m=new Date(a.getFullYear(),a.getMonth()+1,1);while(m<day(s.end)&&ms.length<60){ms.push([(m-a)/6048e5/tot*100,m.toLocaleDateString('en-US',{month:'short'})]);m=new Date(m.getFullYear(),m.getMonth()+1,1)}
+ const ln=ms.map(x=>`<u style="left:${x[0]}%"></u>`).join('')+`<u class="o" style="left:${pc(s[9])}%"></u>`;
+ const sk=Math.ceil(ms.length/8);$('axis').innerHTML=ms.map((x,i)=>i%sk||x[0]>95?'':`<span style="left:${x[0]}%">${x[1]}</span>`).join('');
+ for(const k of rows){$('b-'+k).innerHTML=ln+`<i style="left:${pc(s[k])}%;width:${d[k]/tot*100}%"></i>`;$('d-'+k).textContent=k==='9'?fmt(day(s[9])):fmt(day(s[k]))+' to '+fmt(day(s[k]+d[k]));const i=$('w-'+k);if(i&&document.activeElement!==i)i.value=d[k];$('r-'+k).classList.toggle('dim',!1)}
+ if(document.activeElement!==$('open'))$('open').value=open;
+ const pre=d[5]+d[6]+d[7],late=Math.max(d[12],pre)+d[8],best=d[12]+d[8],early=Math.max(0,pre-d[12]);
+ $('dh').textContent=late>best?`Starting the next design at takedown leaves the gallery empty for ${weeks(late)}`:'Starting the next design at takedown adds no empty weeks';
+ $('dp').textContent=late>best?`Design, shipping and receiving take ${weeks(pre)} before the next install can begin. To close the gap to ${weeks(best)}, start the next design ${weeks(early)} before the current show closes, and the next artist reachout ${weeks(early+d[1]+d[2]+d[4])} before it closes.${early+d[1]+d[2]+d[4]>d[11]?' That is before the current show has even opened.':''}`:'Takedown is the longest part of the turnaround at these durations.';
+ $('sc').innerHTML=`<span>Design starts at takedown</span><div><i style="width:100%">${wk(late)} empty</i></div><span>Design starts ${early?wk(early)+' before closing':'at takedown'}</span><div><i class="ok" style="width:${Math.max(best/late*100,22)}%">${wk(best)} empty</i></div>`;
+ const cp=[1,2,4,5,6,7,8],lo=cp.reduce((q,k)=>q+S[k].lo,0),hi=cp.reduce((q,k)=>q+S[k].hi,0);
+ $('lede').textContent=`One exhibition takes about ${weeks(s[9])} from first email to opening night, with a likely range of ${lo} to ${hi}. The full cycle through takedown is ${weeks(s.end-s[1])}.`;
+ $('nx').textContent=`Article closes January 10, 2027, and the site lists nothing after it. Outreach that starts that day would open around ${fmt(plus('2027-01-10',s[9]))}, unless a show is already under way.`;
+ $('gl').innerHTML=G.map(([n,t,o,k,,b])=>`<div><h3>${n}</h3><p>${t}</p><p>${o?`<b>Suggested owner:</b> ${o}`:'<b class="gap">To build out. No lead for now.</b>'}</p>${/^(Programming|Comms) timeline$/.test(n)?'<p><a href="#'+(n[0]==='P'?'programming':'comms')+'" style="color:var(--link);font-weight:600">Rough draft ready to review</a></p>':''}<p><b>Needed by:</b> ${fmt(day(s[k]-(b||0)))}</p></div>`).join('')};
+
+$('cg').innerHTML=C.map(([t,c,l],g)=>`<div class="gan" id="cc${g}"><div class="row ax"><span></span><div class="trk" id="cax${g}"></div><span></span></div>${l.map(([k,n,o,y,z])=>`<div class="row"><div><b>${n}</b><small><span id="cd-${k}"></span><i ${z.n?'class="gap"':''}>${o}</i>${y}</small></div><div class="trk ${z.n?'new':c}" id="cb-${k}"></div><div class="dur">${z.d?`<input type="number" id="cw-${k}" min="0" max="52" step="1" aria-label="Weeks for ${n}"> <span>wks</span>`:`<span id="cw-${k}"></span>`}</div></div>`).join('')}</div>`).join('');
+const comms=()=>{const s=starts(),O=s[9],E=s[12],R={};for(const [k,,,,z] of CT){let a,w;if(z.l){a=s[z.l];w=d[z.l]}else{const b=z.a==='o'?O:E;if('run' in z){a=O+z.s;w=Math.max(0,E+z.run-a)}else{w=x[k];a='e' in z?b+z.e-w:b+z.s}}R[k]=[a,w]}
+ const v=Object.values(R),t0=Math.min(...v.map(i=>i[0])),tot=Math.max(E,...v.map(i=>i[0]+i[1]))-t0||1,a=day(t0),ms=[];let m=new Date(a.getFullYear(),a.getMonth()+1,1);
+ while(m<day(t0+tot)&&ms.length<60){ms.push([(m-a)/6048e5/tot*100,m.toLocaleDateString('en-US',{month:'short'})]);m=new Date(m.getFullYear(),m.getMonth()+1,1)}
+ const ln=ms.map(i=>`<u style="left:${i[0]}%"></u>`).join('')+[O,E].map(i=>`<u class="o" style="left:${(i-t0)/tot*100}%"></u>`).join(''),sk=Math.ceil(ms.length/6);
+ C.forEach((_,g)=>$('cax'+g).innerHTML=ms.map((i,n)=>n%sk||i[0]>93?'':`<span style="left:${i[0]}%">${i[1]}</span>`).join(''));
+ for(const [k,,,,z] of CT){const [p,w]=R[k];$('cb-'+k).innerHTML=ln+`<i style="left:${(p-t0)/tot*100}%;width:${w/tot*100}%"></i>`;$('cd-'+k).textContent=fmt(day(p))+' to '+fmt(day(p+w));const i=$('cw-'+k);if(!z.d)i.textContent=wk(w)+(z.l?', from exhibition timeline':', follows the run');else if(document.activeElement!==i)i.value=w}
+ if(document.activeElement!==$('copen'))$('copen').value=open};
+$('cg').addEventListener('input',e=>{const k=e.target.id.slice(3),v=e.target.value;if(v===''||!(+v>=0&&+v<=52))return;x[k]=Math.round(+v);save();comms()});
+$('cg').addEventListener('focusout',()=>setTimeout(comms));
+$('copen').onchange=e=>{if(e.target.value){open=e.target.value;save();time()}};$('creset').onclick=()=>{C[view==='programming'?1:0][2].forEach(c=>{if(c[4].d)x[c[0]]=c[4].d});save();comms()};
+
+const paint=()=>{const c=sel?.t;document.querySelectorAll('.act').forEach(e=>{const a=e.dataset.a,near=c==='a'&&(a===sel.id||[...RE,...W].some(x=>x[0]===a&&x[1]===sel.id||x[1]===a&&x[0]===sel.id));e.classList.toggle('dim',!!c&&!(c==='a'?near:inS(sel.id,a)));e.classList.toggle('on',c==='a'&&a===sel.id)});
+ const any=c==='a'&&nodeKeys.some(k=>inS(k,sel.id));document.querySelectorAll('.st').forEach(e=>{const k=e.dataset.s;e.classList.toggle('dim',c==='a'&&any&&!inS(k,sel.id));e.classList.toggle('on',c==='s'&&k===String(sel.id))});
+ $('who').value=c==='a'?sel.id:'';$('clear').hidden=!sel;panel();drawA();drawS()};
+const show=()=>{const h=location.hash.slice(1);view=['actors','system','timeline','comms','programming','gaps'].includes(h)?h:'actors';
+ for(const v of ['actors','system','timeline','comms','gaps'])$('v-'+v).hidden=v!==(view==='programming'?'comms':view);const pg=view==='programming';$('ch').textContent=(pg?'Programming':'Communications')+' timeline';$('cc0').hidden=pg;$('cc1').hidden=!pg;const mp=view==='actors'||view==='system';$('maps').hidden=$('pick').hidden=!mp;$('allbox').hidden=view!=='actors';
+ const tl=['timeline','comms','programming'].includes(view);$('sub').hidden=!tl;document.querySelectorAll('nav a').forEach(a=>a.hash==='#'+view||tl&&a.hash==='#timeline'&&!a.closest('#sub')?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));paint()};
+const go=v=>{if(view!==v)location.hash=v};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-a],[data-s]');if(!b)return;const inP=$('panel').contains(b);
+ if(b.dataset.a){sel=!inP&&sel?.id===b.dataset.a?null:{t:'a',id:b.dataset.a}}else{sel=!inP&&sel?.id===b.dataset.s?null:{t:'s',id:b.dataset.s}}
+ paint();if(inP&&sel.t==='s')go('system');if(inP&&sel.t==='a'&&b.classList.contains('lk')&&view==='system'&&!nodeKeys.some(k=>inS(k,sel.id)))go('actors')});
+$('who').onchange=e=>{sel=e.target.value?{t:'a',id:e.target.value}:null;paint()};
+$('clear').onclick=()=>{sel=null;paint()};$('all').onchange=drawA;
+$('gantt').addEventListener('input',e=>{const k=e.target.id.slice(2),v=e.target.value;if(v===''||!(+v>=0&&+v<=52))return;d[k]=Math.round(+v);save();time()});
+$('gantt').addEventListener('focusout',()=>setTimeout(time));
+$('open').onchange=e=>{if(e.target.value){open=e.target.value;save();time()}};
+$('reset').onclick=()=>{def();save();time()};
+$('copy').onclick=async()=>{const s=starts(),t=rows.map(k=>[k==='K'?S[k].n:label(k),S[k].o,fmt(day(s[k])),fmt(day(s[k]+d[k])),d[k]+' wks'].join('\t')).join('\n');try{await navigator.clipboard.writeText('Step\tOwner\tStart\tEnd\tDuration\n'+t);$('msg').textContent='Copied. Paste into a sheet.'}catch(e){$('msg').textContent='Copy was blocked by the browser.'}};
+addEventListener('hashchange',show);
+time();show();
+const ro=new ResizeObserver(()=>{drawA();drawS()});ro.observe($('as'));ro.observe($('ss'));document.fonts?.ready.then(()=>{drawA();drawS()});
+}</script></body></html>
